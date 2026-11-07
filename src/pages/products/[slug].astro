@@ -1,0 +1,96 @@
+---
+import Base from '../../layouts/Base.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import { products } from '../../data/products.js';
+import { categories, formatPrice } from '../../data/site.js';
+
+export function getStaticPaths() {
+  return products.map((product) => ({ params: { slug: product.slug }, props: { product } }));
+}
+
+const { product } = Astro.props;
+const cat = categories.find((c) => c.slug === product.category);
+const save = product.mrp > product.price ? Math.round((1 - product.price / product.mrp) * 100) : 0;
+const related = [
+  ...products.filter((p) => p.category === product.category && p.slug !== product.slug),
+  ...products.filter((p) => p.category !== product.category),
+].slice(0, 4);
+---
+
+<Base title={product.name} description={product.description}>
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a> / <a href={`/?category=${product.category}#shop`}>{cat?.name}</a> / {product.name}
+    </nav>
+
+    <div class="pdp">
+      <div>
+        <div class="gallery-main">
+          {save > 0 && <span class="badge save">Save {save}%</span>}
+          <img id="main-img" src={product.images[0]} alt={product.name} width="800" height="800" />
+        </div>
+        {product.images.length > 1 && (
+          <div class="thumbs">
+            {product.images.map((src, i) => (
+              <button class="thumb" type="button" data-src={src} aria-current={i === 0 ? 'true' : 'false'} aria-label={`Show image ${i + 1}`}>
+                <img src={src} alt="" width="80" height="80" />
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
+
+      <div class="pdp-info">
+        <p class="eyebrow">{cat?.name}</p>
+        <h1 style="font-size:clamp(1.9rem,4vw,2.6rem)">{product.name}</h1>
+        <div class="price">
+          <strong>{formatPrice(product.price)}</strong>
+          {save > 0 && <s>{formatPrice(product.mrp)}</s>}
+          {save > 0 && <span class="off">{save}% off</span>}
+        </div>
+        <p class="tax-note">Inclusive of taxes. Delivery charges confirmed on call.</p>
+        <p>{product.description}</p>
+
+        <button class="btn btn-block" type="button" data-buy data-name={product.name} data-slug={product.slug}
+          data-price={formatPrice(product.price)} data-image={product.images[0]}>
+          Buy now
+        </button>
+
+        <div class="trust">
+          <span>✓ Fabricated in our own workshop</span>
+          <span>✓ Delivery & installation by our team</span>
+          <span>✓ Custom sizes and colours on request</span>
+        </div>
+
+        <h3>Highlights</h3>
+        <ul class="highlights">
+          {product.highlights.map((h) => <li>{h}</li>)}
+        </ul>
+
+        <h3>Specifications</h3>
+        <table class="specs">
+          <tbody>
+            {Object.entries(product.specs).map(([k, v]) => (
+              <tr><th scope="row">{k}</th><td>{v}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <section class="section">
+      <div class="section-head"><h2>You may also like</h2></div>
+      <div class="product-grid">
+        {related.map((p) => <ProductCard product={p} />)}
+      </div>
+    </section>
+  </div>
+</Base>
+
+<script>
+  const main = document.getElementById('main-img') as HTMLImageElement | null;
+  document.querySelectorAll<HTMLButtonElement>('.thumb').forEach((t, _, all) => t.addEventListener('click', () => {
+    if (main) main.src = t.dataset.src!;
+    all.forEach((x) => x.setAttribute('aria-current', String(x === t)));
+  }));
+</script>

@@ -1,0 +1,29 @@
+---
+import { categories, formatPrice } from '../data/site.js';
+
+const { product } = Astro.props;
+const href = `/products/${product.slug}/`;
+const catName = categories.find((c) => c.slug === product.category)?.name ?? '';
+const save = product.mrp > product.price ? Math.round((1 - product.price / product.mrp) * 100) : 0;
+---
+
+<article class="card" data-category={product.category}>
+  <a class="card-media" href={href} aria-label={product.name}>
+    {product.badge && <span class="badge">{product.badge}</span>}
+    {save > 0 && <span class="badge save">Save {save}%</span>}
+    <img src={product.images[0]} alt={product.name} loading="lazy" width="800" height="800" />
+    {product.images[1] && <img class="alt" src={product.images[1]} alt="" loading="lazy" width="800" height="800" />}
+  </a>
+  <div class="card-body">
+    <span class="card-cat">{catName}</span>
+    <a class="card-title" href={href}>{product.name}</a>
+    <div class="price">
+      <strong>{formatPrice(product.price)}</strong>
+      {save > 0 && <s>{formatPrice(product.mrp)}</s>}
+    </div>
+    <button class="btn" type="button" data-buy data-name={product.name} data-slug={product.slug}
+      data-price={formatPrice(product.price)} data-image={product.images[0]}>
+      Buy now
+    </button>
+  </div>
+</article>

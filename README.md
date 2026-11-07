@@ -1,0 +1,76 @@
+# Aman Engineers and Contractors (AEC): iron furniture store
+
+A simple product catalogue for AEC's iron furniture (beds, shoe racks, shelves, tables).
+Customers browse products, click **Buy now**, and fill in name, email and phone.
+Each order request is saved to a **Google Sheet** and emailed to you.
+
+- **Stack:** [Astro](https://astro.build) (static site, no server to manage) + plain CSS
+- **Orders:** Google Apps Script web app → Google Sheet + email (free, no extra services)
+- **Hosting:** Netlify, auto-deployed from GitHub
+
+## Project layout
+
+```
+src/data/site.js          Business name, phone, email, address, categories
+src/data/products.js      The product catalogue (edit to add/change products)
+src/pages/index.astro     Home page: hero, categories, product grid, why us
+src/pages/products/[slug].astro   Product detail page (one per product)
+src/components/           ProductCard, OrderDialog (the Buy form)
+src/styles/global.css     All styling (colours at the top)
+public/images/products/   Product images (currently placeholders)
+google-apps-script/Code.gs  The script that receives orders
+```
+
+## Run locally
+
+Requires Node.js 24 (or 22.23+).
+
+```bash
+npm install
+npm run dev
+```
+
+Open http://localhost:4321. Without `PUBLIC_ORDER_ENDPOINT` set, the form runs in demo mode
+locally (shows success, logs the order to the browser console, sends nothing).
+
+## Order form setup (Google Sheet + email), about 10 minutes
+
+1. Create a new Google Sheet (e.g. "AEC Orders") in the Google account that should own the orders.
+2. In the sheet: **Extensions → Apps Script**. Delete the sample code and paste in
+   the contents of `google-apps-script/Code.gs`.
+3. Change `NOTIFY_EMAIL` at the top to the email address that should get order alerts. Save.
+4. In the function dropdown pick **testSetup** and click **Run**. Approve the permissions
+   (Google will warn the app is unverified because it's your own script: Advanced → Go to project).
+   You should see a test row in the "Orders" tab and get a test email. Delete the test row.
+5. **Deploy → New deployment →** type **Web app**.
+   - Execute as: **Me**
+   - Who has access: **Anyone**
+   Click Deploy and copy the **Web app URL** (ends in `/exec`).
+6. Put that URL in the site config:
+   - Locally: copy `.env.example` to `.env` and paste it in.
+   - On Netlify: **Site configuration → Environment variables →** add
+     `PUBLIC_ORDER_ENDPOINT` = the URL, then redeploy.
+
+If you edit `Code.gs` later, use **Deploy → Manage deployments → Edit → New version**
+so the URL stays the same.
+
+## Deploy on Netlify via GitHub
+
+1. Create an empty repository on GitHub (no README), then push this project:
+   ```bash
+   git remote add origin https://github.com/<your-username>/<repo-name>.git
+   git push -u origin main
+   ```
+2. In Netlify: **Add new site → Import an existing project → GitHub** and pick the repo.
+   Build settings are read from `netlify.toml` (build `npm run build`, publish `dist`).
+3. Add the `PUBLIC_ORDER_ENDPOINT` environment variable (step 6 above) and trigger a deploy.
+
+Every push to `main` now redeploys the site automatically.
+
+## Editing content
+
+- **Products:** edit `src/data/products.js`. Each product has a `slug` (used in its URL),
+  name, category, price, MRP, optional badge, images, description, highlights and specs.
+- **Images:** put real photos (square, ~1200×1200 JPG/WebP) in `public/images/products/`
+  and reference them in the product's `images` list. The current SVGs are placeholders.
+- **Business details:** phone, email and address in `src/data/site.js`.

@@ -1,0 +1,152 @@
+---
+// One order form for the whole site. Any element with `data-buy` opens it,
+// pre-filled with that product's data-* attributes.
+import { site } from '../data/site.js';
+---
+
+<dialog class="order-dialog" id="order-dialog" aria-labelledby="order-title">
+  <div class="order-inner">
+    <button class="order-close" type="button" data-close aria-label="Close">&times;</button>
+
+    <div data-step="form">
+      <h2 id="order-title" style="font-size:1.6rem;margin:0">Place your order</h2>
+      <div class="order-product">
+        <img data-order-img src="" alt="" />
+        <div>
+          <strong data-order-name></strong>
+          <span data-order-price></span>
+        </div>
+      </div>
+
+      <form id="order-form" novalidate>
+        <input type="hidden" name="product" />
+        <input type="hidden" name="slug" />
+        <input type="hidden" name="price" />
+        <div class="hp" aria-hidden="true">
+          <label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+        </div>
+
+        <div class="field">
+          <label for="o-name">Full name</label>
+          <input id="o-name" name="name" type="text" autocomplete="name" required minlength="2" />
+        </div>
+        <div class="field">
+          <label for="o-email">Email</label>
+          <input id="o-email" name="email" type="email" autocomplete="email" required />
+        </div>
+        <div class="field">
+          <label for="o-phone">Phone number</label>
+          <input id="o-phone" name="phone" type="tel" autocomplete="tel" required
+            pattern="[0-9+\s\-]{10,15}" placeholder="10-digit mobile number" />
+        </div>
+
+        <p class="form-error" data-error hidden></p>
+        <button class="btn btn-block" type="submit">Submit order request</button>
+        <p class="form-note">No payment now. Our team will call you to confirm size, finish and delivery.</p>
+      </form>
+    </div>
+
+    <div data-step="done" class="order-success" hidden>
+      <div class="tick">✓</div>
+      <h2 style="font-size:1.6rem">Thank you!</h2>
+      <p>We've received your request for <strong data-done-name></strong>. Our team will contact you within 24 hours.</p>
+      <button class="btn btn-outline" type="button" data-close>Continue browsing</button>
+    </div>
+  </div>
+</dialog>
+
+<script define:vars={{ phone: site.phone }}>
+  window.__AEC_PHONE__ = phone;
+</script>
+
+<script>
+  const ENDPOINT = import.meta.env.PUBLIC_ORDER_ENDPOINT;
+  const dialog = document.getElementById('order-dialog') as HTMLDialogElement;
+  const form = document.getElementById('order-form') as HTMLFormElement;
+  const errorEl = dialog.querySelector('[data-error]') as HTMLElement;
+  const submitBtn = form.querySelector('button[type="submit"]') as HTMLButtonElement;
+  const steps = {
+    form: dialog.querySelector('[data-step="form"]') as HTMLElement,
+    done: dialog.querySelector('[data-step="done"]') as HTMLElement,
+  };
+
+  function showStep(name: 'form' | 'done') {
+    steps.form.hidden = name !== 'form';
+    steps.done.hidden = name !== 'done';
+  }
+
+  function showError(msg: string) {
+    errorEl.textContent = msg;
+    errorEl.hidden = !msg;
+  }
+
+  // Open the dialog from any [data-buy] button.
+  document.addEventListener('click', (e) => {
+    const trigger = (e.target as HTMLElement).closest<HTMLElement>('[data-buy]');
+    if (!trigger) return;
+    const { name = '', slug = '', price = '', image = '' } = trigger.dataset;
+    form.reset();
+    showError('');
+    showStep('form');
+    (form.elements.namedItem('product') as HTMLInputElement).value = name;
+    (form.elements.namedItem('slug') as HTMLInputElement).value = slug;
+    (form.elements.namedItem('price') as HTMLInputElement).value = price;
+    (dialog.querySelector('[data-order-name]') as HTMLElement).textContent = name;
+    (dialog.querySelector('[data-order-price]') as HTMLElement).textContent = price;
+    const img = dialog.querySelector('[data-order-img]') as HTMLImageElement;
+    img.src = image;
+    img.alt = name;
+    dialog.showModal();
+    (form.elements.namedItem('name') as HTMLInputElement).focus();
+  });
+
+  dialog.querySelectorAll('[data-close]').forEach((b) => b.addEventListener('click', () => dialog.close()));
+  // Close when clicking the backdrop.
+  dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    showError('');
+    if (!form.checkValidity()) {
+      const bad = form.querySelector<HTMLInputElement>(':invalid');
+      const label = bad?.labels?.[0]?.textContent ?? 'This field';
+      showError(bad?.name === 'phone'
+        ? 'Please enter a valid phone number (10–15 digits).'
+        : `${label} looks incomplete. Please check it.`);
+      bad?.focus();
+      return;
+    }
+
+    const data = new FormData(form);
+    if (data.get('website')) return; // honeypot filled: silently drop bots
+    data.delete('website');
+    data.append('page', location.href);
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Sending…';
+    try {
+      if (!ENDPOINT) {
+        if (import.meta.env.DEV) {
+          console.info('[demo] PUBLIC_ORDER_ENDPOINT not set; order not sent:', Object.fromEntries(data));
+        } else {
+          throw new Error('Order endpoint not configured');
+        }
+      } else {
+        const res = await fetch(ENDPOINT, {
+          method: 'POST',
+          body: new URLSearchParams(data as any),
+        });
+        const json = await res.json().catch(() => ({}));
+        if (!res.ok || json.ok === false) throw new Error(json.error || `HTTP ${res.status}`);
+      }
+      (dialog.querySelector('[data-done-name]') as HTMLElement).textContent = String(data.get('product'));
+      showStep('done');
+    } catch (err) {
+      console.error(err);
+      showError(`Sorry, we couldn't send your request. Please try again or call us on ${(window as any).__AEC_PHONE__}.`);
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Submit order request';
+    }
+  });
+</script>

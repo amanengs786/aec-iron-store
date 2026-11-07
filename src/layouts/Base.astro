@@ -1,0 +1,73 @@
+---
+import '../styles/global.css';
+import OrderDialog from '../components/OrderDialog.astro';
+import { site, categories } from '../data/site.js';
+
+const { title, description = `${site.name} – handcrafted iron beds, shoe racks, shelves and tables. Made to order.` } = Astro.props;
+const fullTitle = title ? `${title} | ${site.short}` : `${site.name} | ${site.tagline}`;
+const year = new Date().getFullYear();
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <div class="announce">Made-to-order iron furniture · Custom sizes available · Call {site.phone}</div>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="/">
+          <span class="brand-mark">{site.short}</span>
+          <span class="brand-name">{site.name}<small>{site.tagline}</small></span>
+        </a>
+        <nav class="nav" aria-label="Main">
+          <a href="/#shop">Shop</a>
+          <a href="/#categories">Categories</a>
+          <a href="/#why-us">Why us</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="site-footer" id="contact">
+      <div class="wrap">
+        <div class="footer-grid">
+          <div>
+            <div class="brand" style="margin-bottom:12px">
+              <span class="brand-mark">{site.short}</span>
+              <span class="brand-name">{site.name}</span>
+            </div>
+            <p>Iron furniture fabricated in our own workshop: beds, racks, shelves and tables built from heavy-gauge steel and finished in durable powder coat.</p>
+          </div>
+          <div>
+            <h4>Shop</h4>
+            <ul>
+              {categories.map((c) => <li><a href={`/?category=${c.slug}#shop`}>{c.name}</a></li>)}
+            </ul>
+          </div>
+          <div>
+            <h4>Contact</h4>
+            <p><a href={`tel:${site.phone.replace(/\s/g, '')}`}>{site.phone}</a></p>
+            <p><a href={`mailto:${site.email}`}>{site.email}</a></p>
+            <p>{site.address}</p>
+          </div>
+        </div>
+        <div class="copyright">© {year} {site.name} ({site.short}). All rights reserved.</div>
+      </div>
+    </footer>
+
+    <OrderDialog />
+  </body>
+</html>
