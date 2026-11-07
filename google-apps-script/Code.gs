@@ -8,9 +8,10 @@
  * Setup steps are in README.md ("Order form setup").
  */
 
-// ===== Change this to the inbox that should receive order alerts. =====
+// ===== Inbox that receives order alerts. =====
+// Leave empty to send to the Google account that owns this script.
 // Several addresses can be separated by commas: 'a@x.com,b@y.com'
-const NOTIFY_EMAIL = 'you@example.com';
+const NOTIFY_EMAIL = '';
 
 const SHEET_NAME = 'Orders';
 const HEADERS = ['Received at', 'Product', 'Price', 'Name', 'Email', 'Phone', 'Page', 'Status'];
@@ -84,7 +85,7 @@ function sendNotification_(o) {
   ].map(([k, v]) => `<tr><td style="padding:6px 12px;color:#666">${k}</td><td style="padding:6px 12px"><b>${esc_(v)}</b></td></tr>`).join('');
 
   MailApp.sendEmail({
-    to: NOTIFY_EMAIL,
+    to: NOTIFY_EMAIL || Session.getEffectiveUser().getEmail(),
     replyTo: o.email,
     subject: `New order request: ${o.product} (${o.name})`,
     htmlBody: `<p>A new order request came in from the website.</p><table>${rows}</table>

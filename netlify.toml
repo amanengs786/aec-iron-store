@@ -4,3 +4,6 @@
 
 [build.environment]
   NODE_VERSION = "24"
+  # Google Apps Script web app that saves orders to the "AEC Orders" sheet and emails them.
+  # Public by design (the browser calls it directly), so it is safe to keep here.
+  PUBLIC_ORDER_ENDPOINT = "https://script.google.com/macros/s/AKfycbyvyddeaTmfwn7AcSTFtAKlTO0pgwF1-GrDrEbk6mDyJJh2DVzxhb08nRci683LwvMn/exec"

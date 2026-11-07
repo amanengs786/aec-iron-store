@@ -38,7 +38,7 @@ locally (shows success, logs the order to the browser console, sends nothing).
 1. Create a new Google Sheet (e.g. "AEC Orders") in the Google account that should own the orders.
 2. In the sheet: **Extensions → Apps Script**. Delete the sample code and paste in
    the contents of `google-apps-script/Code.gs`.
-3. Change `NOTIFY_EMAIL` at the top to the email address that should get order alerts. Save.
+3. Optionally set `NOTIFY_EMAIL` at the top (by default alerts go to the Google account that owns the script). Save.
 4. In the function dropdown pick **testSetup** and click **Run**. Approve the permissions
    (Google will warn the app is unverified because it's your own script: Advanced → Go to project).
    You should see a test row in the "Orders" tab and get a test email. Delete the test row.
@@ -48,8 +48,10 @@ locally (shows success, logs the order to the browser console, sends nothing).
    Click Deploy and copy the **Web app URL** (ends in `/exec`).
 6. Put that URL in the site config:
    - Locally: copy `.env.example` to `.env` and paste it in.
-   - On Netlify: **Site configuration → Environment variables →** add
-     `PUBLIC_ORDER_ENDPOINT` = the URL, then redeploy.
+   - On Netlify: it is set in `netlify.toml` under `[build.environment]`; change it there and push.
+
+**Current setup:** the live site uses the "AEC Orders" sheet owned by aman.engs786@gmail.com
+(Apps Script project "AEC Order Receiver"); order alerts go to that inbox.
 
 If you edit `Code.gs` later, use **Deploy → Manage deployments → Edit → New version**
 so the URL stays the same.
@@ -63,7 +65,7 @@ so the URL stays the same.
    ```
 2. In Netlify: **Add new site → Import an existing project → GitHub** and pick the repo.
    Build settings are read from `netlify.toml` (build `npm run build`, publish `dist`).
-3. Add the `PUBLIC_ORDER_ENDPOINT` environment variable (step 6 above) and trigger a deploy.
+3. Click Deploy. (`PUBLIC_ORDER_ENDPOINT` is already in `netlify.toml`.)
 
 Every push to `main` now redeploys the site automatically.
 
