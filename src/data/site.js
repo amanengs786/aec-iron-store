@@ -3,8 +3,8 @@ export const site = {
   name: 'Aman Engineers and Contractors',
   short: 'AEC',
   tagline: 'Iron furniture, built to last',
-  phone: '+91 00000 00000',
-  email: 'orders@example.com',
+  phone: '+91 87006 47072',
+  email: 'khan61129@gmail.com',
   address: 'Workshop address, City, State',
 };
 
