@@ -6,6 +6,9 @@ const img = (type) => [
   `/images/products/${type}-2.svg`,
 ];
 
+// Real photos: name-1.webp, name-2.webp… (1200px), each with a 600px copy named name-1-600.webp.
+const photos = (name, count) => Array.from({ length: count }, (_, i) => `/images/products/${name}-${i + 1}.webp`);
+
 const commonSpecs = {
   Material: 'MS (mild steel) square & round pipe',
   Finish: 'Matte black powder coat (other colours on request)',
@@ -13,6 +16,19 @@ const commonSpecs = {
 };
 
 const retail = [
+  {
+    slug: 'shoe-rack-with-seat',
+    name: 'Shoe Rack with Cushioned Seat',
+    category: 'storage',
+    price: 5990,
+    badge: 'Made to order',
+    images: photos('seat-shoe-rack', 5),
+    imageNote: 'Pictures show the design. Your piece is made to order, so small details can differ.',
+    description:
+      'A shoe rack, a seat and a side table in one iron frame. Sit down to put on your shoes, and keep your keys on the marble-look top.',
+    highlights: ['Cushioned seat and backrest', 'Two small shelves and a full-width lower rack', 'Marble-look top for keys and bags'],
+    specs: { Size: 'Made to your space', Frame: 'Iron rods, black finish', Top: 'Black marble look', Cushions: 'White (other colours on request)' },
+  },
   {
     slug: 'classic-iron-double-bed',
     name: 'Classic Iron Double Bed',
@@ -74,18 +90,6 @@ const retail = [
     description: 'Open four-shelf shoe rack that holds 12–16 pairs. Slim enough for any entryway.',
     highlights: ['Holds 12–16 pairs', 'Airy open shelves', 'Slim footprint'],
     specs: { Size: '30 × 12 × 32 in', 'Weight capacity': '20 kg per shelf', ...commonSpecs },
-  },
-  {
-    slug: 'shoe-rack-with-seat',
-    name: 'Shoe Rack with Seat',
-    category: 'storage',
-    price: 5999,
-    mrp: 7499,
-    badge: null,
-    images: img('shoerack'),
-    description: 'Shoe rack with a solid top you can sit on while putting on shoes.',
-    highlights: ['Sit-on top', 'Two lower shelves', 'Great for entryways'],
-    specs: { Size: '36 × 14 × 18 in', 'Weight capacity': '120 kg (seat)', ...commonSpecs },
   },
   {
     slug: 'five-shelf-bookshelf',

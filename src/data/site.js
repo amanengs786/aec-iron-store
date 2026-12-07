@@ -71,3 +71,6 @@ export const formatPrice = (n) => '₹' + n.toLocaleString('en-IN');
 export const priceText = (product) => (product.price ? formatPrice(product.price) : 'Price on quote');
 export const savePercent = (product) =>
   product.price && product.mrp > product.price ? Math.round((1 - product.price / product.mrp) * 100) : 0;
+
+// 600px copy of a photo, for cards, thumbnails and the order form.
+export const smallImage = (src) => src.replace(/\.webp$/, '-600.webp');

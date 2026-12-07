@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro';
 import ProductCard from '../../components/ProductCard.astro';
 import { products } from '../../data/products.js';
 import BuyButton from '../../components/BuyButton.astro';
-import { sections, formatPrice, priceText, savePercent } from '../../data/site.js';
+import { sections, formatPrice, priceText, savePercent, smallImage } from '../../data/site.js';
 
 export function getStaticPaths() {
   return products.map((product) => ({ params: { slug: product.slug }, props: { product } }));
@@ -14,6 +14,12 @@ const section = sections[product.section];
 const sameSection = products.filter((p) => p.section === product.section && p.slug !== product.slug);
 const cat = section.categories.find((c) => c.slug === product.category);
 const save = savePercent(product);
+const isRetail = product.section === 'retail';
+const priceNote = product.price
+  ? 'Inclusive of taxes. Delivery charges confirmed on call.'
+  : isRetail
+    ? 'We call you to confirm size, finish and price.'
+    : 'We call you to discuss size, drawing and site before quoting.';
 const related = [
   ...sameSection.filter((p) => p.category === product.category),
   ...sameSection.filter((p) => p.category !== product.category),
@@ -36,11 +42,12 @@ const related = [
           <div class="thumbs">
             {product.images.map((src, i) => (
               <button class="thumb" type="button" data-src={src} aria-current={i === 0 ? 'true' : 'false'} aria-label={`Show image ${i + 1}`}>
-                <img src={src} alt="" width="80" height="80" />
+                <img src={smallImage(src)} alt="" width="80" height="80" />
               </button>
             ))}
           </div>
         )}
+        {product.imageNote && <p class="tax-note image-note">{product.imageNote}</p>}
       </div>
 
       <div class="pdp-info">
@@ -51,15 +58,15 @@ const related = [
           {save > 0 && <s>{formatPrice(product.mrp)}</s>}
           {save > 0 && <span class="off">{save}% off</span>}
         </div>
-        <p class="tax-note">{product.price ? 'Inclusive of taxes. Delivery charges confirmed on call.' : 'We call you to discuss size, drawing and site before quoting.'}</p>
+        <p class="tax-note">{priceNote}</p>
         <p>{product.description}</p>
 
         <BuyButton product={product} class="btn-block" />
 
         <div class="trust">
           <span>✓ Fabricated in our own workshop</span>
-          {product.price && <span>✓ Delivery & installation by our team</span>}
-          <span>✓ {product.price ? 'Custom sizes and colours on request' : 'Built to your drawing or measurements'}</span>
+          {isRetail && <span>✓ Delivery & installation by our team</span>}
+          <span>✓ {isRetail ? 'Custom sizes and colours on request' : 'Built to your drawing or measurements'}</span>
         </div>
 
         <h3>Highlights</h3>

@@ -1,6 +1,6 @@
 ---
 import BuyButton from './BuyButton.astro';
-import { sections, formatPrice, priceText, savePercent } from '../data/site.js';
+import { sections, formatPrice, priceText, savePercent, smallImage } from '../data/site.js';
 
 const { product } = Astro.props;
 const href = `/products/${product.slug}/`;
@@ -12,8 +12,8 @@ const save = savePercent(product);
   <a class="card-media" href={href} aria-label={product.name}>
     {product.badge && <span class="badge">{product.badge}</span>}
     {save > 0 && <span class="badge save">Save {save}%</span>}
-    <img src={product.images[0]} alt={product.name} loading="lazy" width="800" height="800" />
-    {product.images[1] && <img class="alt" src={product.images[1]} alt="" loading="lazy" width="800" height="800" />}
+    <img src={smallImage(product.images[0])} alt={product.name} loading="lazy" width="800" height="800" />
+    {product.images[1] && <img class="alt" src={smallImage(product.images[1])} alt="" loading="lazy" width="800" height="800" />}
   </a>
   <div class="card-body">
     <span class="card-cat">{catName}</span>

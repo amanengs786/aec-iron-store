@@ -75,6 +75,7 @@ Every push to `main` now redeploys the site automatically.
 - **Products:** edit `src/data/products.js`. Each product has a `slug` (used in its URL),
   name, category, price, MRP, optional badge, images, description, highlights and specs.
 - **Quote-only items:** leave out `price` and the site shows "Price on quote" and "Get a quote".
+- **Photos:** save each as a 1200px `.webp` plus a 600px copy ending in `-600.webp` (see `photos()` in `products.js`).
 - **Images:** put real photos (square, ~1200×1200 JPG/WebP) in `public/images/products/`
   and reference them in the product's `images` list. The current SVGs are placeholders.
 - **Business details:** phone, email and address in `src/data/site.js`.
