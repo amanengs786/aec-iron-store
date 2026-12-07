@@ -2,7 +2,7 @@
 import '../styles/global.css';
 import OrderDialog from '../components/OrderDialog.astro';
 import { policies } from '../data/policies.js';
-import { site, sections } from '../data/site.js';
+import { site, sections, sale } from '../data/site.js';
 
 const {
   section,
@@ -21,6 +21,9 @@ const year = new Date().getFullYear();
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
+    <script is:inline define:vars={{ ends: sale.ends }}>
+      if (Date.now() >= Date.parse(ends)) document.documentElement.classList.add('sale-over');
+    </script>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

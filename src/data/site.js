@@ -9,9 +9,11 @@ export const site = {
   owner: 'Mohd Asif Nawab',
 };
 
-// Sale: shows a "Sale" tag and the regular price crossed out (selling price + markup).
-// Only switch on when the regular price is real, meaning customers pay it outside the sale.
-export const sale = { on: false, markup: 0.4 };
+// Sale: MRP = selling price + markup, shown crossed out with a "Sale" tag and % off.
+// The MRP must be the one the client declares on the label and invoice.
+// After `ends`, pages show the MRP as plain text with no tag or discount. From 1 January 2027 a price cut
+// may only be shown against the lowest price of the last 30 days (E-Commerce Rules 2020, rule 4(13)).
+export const sale = { on: true, markup: 0.4, ends: '2027-01-01T00:00:00+05:30' };
 
 // Razorpay: switch on after RAZORPAY_KEY_ID and RAZORPAY_KEY_SECRET are set in Netlify.
 // Only products marked `payOnline: true` can be paid for online.

@@ -227,7 +227,7 @@ const industrial = [
   },
 ];
 
-// Adds the crossed-out regular price and "Sale" tag while the sale is on (see `sale` in site.js).
+// Adds the MRP and "Sale" tag while the sale is on (see `sale` in site.js).
 const saleFields = (p) =>
   sale.on && p.price ? { mrp: Math.round((p.price * (1 + sale.markup)) / 10) * 10, badge: 'Sale' } : {};
 

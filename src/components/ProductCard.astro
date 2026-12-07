@@ -10,8 +10,8 @@ const save = savePercent(product);
 
 <article class="card" data-category={product.category}>
   <a class="card-media" href={href} aria-label={product.name}>
-    {product.badge && <span class="badge">{product.badge}</span>}
-    {save > 0 && <span class="badge save">Save {save}%</span>}
+    {product.badge && <span class:list={['badge', product.badge === 'Sale' && 'sale-only']}>{product.badge}</span>}
+    {save > 0 && <span class="badge save sale-only">{save}% off</span>}
     <img src={smallImage(product.images[0])} alt={product.name} loading="lazy" width="800" height="800" />
     {product.images[1] && <img class="alt" src={smallImage(product.images[1])} alt="" loading="lazy" width="800" height="800" />}
   </a>
@@ -20,7 +20,7 @@ const save = savePercent(product);
     <a class="card-title" href={href}>{product.name}</a>
     <div class="price">
       <strong>{priceText(product)}</strong>
-      {save > 0 && <s>{formatPrice(product.mrp)}</s>}
+      {save > 0 && <span class="mrp">MRP <s>{formatPrice(product.mrp)}</s></span>}
     </div>
     <BuyButton product={product} />
   </div>

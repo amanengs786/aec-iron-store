@@ -35,7 +35,7 @@ const related = [
     <div class="pdp">
       <div>
         <div class="gallery-main">
-          {save > 0 && <span class="badge save">Save {save}%</span>}
+          {save > 0 && <span class="badge save sale-only">{save}% off</span>}
           <img id="main-img" src={product.images[0]} alt={product.name} width="800" height="800" />
         </div>
         {product.images.length > 1 && (
@@ -55,8 +55,8 @@ const related = [
         <h1 style="font-size:clamp(1.9rem,4vw,2.6rem)">{product.name}</h1>
         <div class="price">
           <strong>{priceText(product)}</strong>
-          {save > 0 && <s>{formatPrice(product.mrp)}</s>}
-          {save > 0 && <span class="off">{save}% off</span>}
+          {save > 0 && <span class="mrp">MRP <s>{formatPrice(product.mrp)}</s></span>}
+          {save > 0 && <span class="off sale-only">{save}% off</span>}
         </div>
         <p class="tax-note">{priceNote}</p>
         <p>{product.description}</p>

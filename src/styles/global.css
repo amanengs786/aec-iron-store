@@ -146,7 +146,9 @@ h3 { font-size: 1.15rem; }
 .card-title:hover { color: var(--green); }
 .price { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; margin: 4px 0 12px; }
 .price strong { font-size: 1.05rem; }
-.price s { color: var(--muted); font-size: 0.85rem; }
+.price .mrp { color: var(--muted); font-size: 0.85rem; white-space: nowrap; }
+.sale-over .sale-only { display: none; }
+.sale-over .mrp s { text-decoration: none; }
 .card .btn { margin-top: auto; min-height: 44px; padding: 8px 16px; }
 
 /* Value props */
