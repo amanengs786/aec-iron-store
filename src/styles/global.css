@@ -215,3 +215,6 @@ main:has(.choose) + .site-footer { margin-top: 0; }
 .order-success { text-align: center; padding: 12px 0; }
 .order-success .tick { width: 56px; height: 56px; margin: 0 auto 16px; border-radius: 50%; background: var(--ok); color: #fff; display: grid; place-items: center; font-size: 1.6rem; }
 .order-success p { color: var(--muted); }
+
+.btn[hidden] { display: none; }
+#order-form .btn + .btn { margin-top: 10px; }

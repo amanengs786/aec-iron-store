@@ -42,21 +42,23 @@ import { site } from '../data/site.js';
 
         <p class="form-error" data-error hidden></p>
         <button class="btn btn-block" type="submit">Submit order request</button>
-        <p class="form-note">No payment now. Our team will call you to confirm size, finish and delivery.</p>
+        <button class="btn btn-outline btn-block" type="submit" data-no-pay hidden>Order without paying now</button>
+        <p class="form-note" data-note>No payment now. Our team will call you to confirm size, finish and delivery.</p>
       </form>
     </div>
 
     <div data-step="done" class="order-success" hidden>
       <div class="tick">✓</div>
       <h2>Thank you!</h2>
-      <p>We've received your request for <strong data-done-name></strong>. Our team will contact you within 24 hours.</p>
+      <p><span data-done-text>We've received your request for</span> <strong data-done-name></strong>. Our team will contact you within 24 hours.</p>
       <button class="btn btn-outline" type="button" data-close>Continue browsing</button>
     </div>
   </div>
 </dialog>
 
-<script define:vars={{ phone: site.phone }}>
+<script define:vars={{ phone: site.phone, shop: site.short }}>
   window.__AEC_PHONE__ = phone;
+  window.__AEC_NAME__ = shop;
 </script>
 
 <script>
@@ -70,7 +72,12 @@ import { site } from '../data/site.js';
     done: dialog.querySelector('[data-step="done"]') as HTMLElement,
   };
 
+  const noPayBtn = form.querySelector('[data-no-pay]') as HTMLButtonElement;
+  const noteEl = form.querySelector('[data-note]') as HTMLElement;
+  const callNote = noteEl.textContent!;
+
   let submitLabel = 'Submit order request';
+  let payOnline = false;
 
   function showStep(name: 'form' | 'done') {
     steps.form.hidden = name !== 'form';
@@ -86,8 +93,14 @@ import { site } from '../data/site.js';
   document.addEventListener('click', (e) => {
     const trigger = (e.target as HTMLElement).closest<HTMLElement>('[data-buy]');
     if (!trigger) return;
-    const { name = '', slug = '', price = '', image = '', quote } = trigger.dataset;
-    submitLabel = quote ? 'Request a quote' : 'Submit order request';
+    const { name = '', slug = '', price = '', image = '', quote, pay } = trigger.dataset;
+    payOnline = pay === 'true';
+    submitBtn.hidden = false;
+    noPayBtn.hidden = !payOnline;
+    noteEl.textContent = payOnline
+      ? 'Secure payment by Razorpay. Delivery is charged separately and confirmed on call.'
+      : callNote;
+    submitLabel = payOnline ? `Pay ${price}` : quote ? 'Request a quote' : 'Submit order request';
     submitBtn.textContent = submitLabel;
     document.getElementById('order-title')!.textContent = quote ? 'Get a quote' : 'Place your order';
     form.reset();
@@ -109,6 +122,65 @@ import { site } from '../data/site.js';
   // Close when clicking the backdrop.
   dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
 
+  // Saves the order to the Google Sheet and emails it.
+  async function saveOrder(data: FormData) {
+    if (!ENDPOINT) {
+      if (!import.meta.env.DEV) throw new Error('Order endpoint not configured');
+      console.info('[demo] PUBLIC_ORDER_ENDPOINT not set; order not sent:', Object.fromEntries(data));
+      return;
+    }
+    const res = await fetch(ENDPOINT, { method: 'POST', body: new URLSearchParams(data as any) });
+    const json = await res.json().catch(() => ({}));
+    if (!res.ok || json.ok === false) throw new Error(json.error || `HTTP ${res.status}`);
+  }
+
+  async function post(path: string, body: unknown) {
+    const res = await fetch(`/.netlify/functions/${path}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+    });
+    const json = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(json.error || `HTTP ${res.status}`);
+    return json;
+  }
+
+  function loadRazorpay() {
+    if ((window as any).Razorpay) return Promise.resolve();
+    return new Promise<void>((resolve, reject) => {
+      const s = document.createElement('script');
+      s.src = 'https://checkout.razorpay.com/v1/checkout.js';
+      s.onload = () => resolve();
+      s.onerror = () => reject(new Error('Could not load Razorpay'));
+      document.head.append(s);
+    });
+  }
+
+  // Opens Razorpay. Resolves with the payment, or null if the customer closes it.
+  async function takePayment(data: FormData) {
+    const order = await post('create-order', Object.fromEntries(data));
+    await loadRazorpay();
+    dialog.close(); // a modal <dialog> would cover the Razorpay window
+    try {
+      return await new Promise<any>((resolve) => {
+        new (window as any).Razorpay({
+          key: order.keyId,
+          order_id: order.orderId,
+          amount: order.amount,
+          currency: order.currency,
+          name: (window as any).__AEC_NAME__,
+          description: data.get('product'),
+          prefill: { name: data.get('name'), email: data.get('email'), contact: data.get('phone') },
+          theme: { color: '#164a3c' },
+          handler: resolve,
+          modal: { ondismiss: () => resolve(null) },
+        }).open();
+      });
+    } finally {
+      dialog.showModal();
+    }
+  }
+
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     showError('');
@@ -127,30 +199,41 @@ import { site } from '../data/site.js';
     data.delete('website');
     data.append('page', location.href);
 
-    submitBtn.disabled = true;
-    submitBtn.textContent = 'Sending…';
+    const price = String(data.get('price'));
+    const paying = payOnline && (e as SubmitEvent).submitter !== noPayBtn;
+    submitBtn.disabled = noPayBtn.disabled = true;
+    submitBtn.textContent = paying ? 'Opening payment…' : 'Sending…';
+    let paymentId = '';
     try {
-      if (!ENDPOINT) {
-        if (import.meta.env.DEV) {
-          console.info('[demo] PUBLIC_ORDER_ENDPOINT not set; order not sent:', Object.fromEntries(data));
-        } else {
-          throw new Error('Order endpoint not configured');
+      if (paying) {
+        const payment = await takePayment(data);
+        if (!payment) {
+          showError('Payment was not completed. You can try again, or order without paying now.');
+          return;
         }
-      } else {
-        const res = await fetch(ENDPOINT, {
-          method: 'POST',
-          body: new URLSearchParams(data as any),
-        });
-        const json = await res.json().catch(() => ({}));
-        if (!res.ok || json.ok === false) throw new Error(json.error || `HTTP ${res.status}`);
+        paymentId = payment.razorpay_payment_id;
+        await post('verify-payment', payment);
+        data.set('price', `${price} PAID ONLINE (${paymentId})`);
       }
+      await saveOrder(data);
+      (dialog.querySelector('[data-done-text]') as HTMLElement).textContent = paying
+        ? `Payment received (${paymentId}) for`
+        : "We've received your request for";
       (dialog.querySelector('[data-done-name]') as HTMLElement).textContent = String(data.get('product'));
       showStep('done');
     } catch (err) {
       console.error(err);
-      showError(`Sorry, we couldn't send your request. Please try again or call us on ${(window as any).__AEC_PHONE__}.`);
+      const phone = (window as any).__AEC_PHONE__;
+      if (paymentId) {
+        // Money may have moved: never invite a second payment.
+        payOnline = false;
+        submitBtn.hidden = noPayBtn.hidden = true;
+        showError(`Your payment went through Razorpay, but we couldn't confirm the order here. Please don't pay again. Call us on ${phone} with payment ID ${paymentId}.`);
+      } else {
+        showError(`Sorry, we couldn't ${paying ? 'start the payment' : 'send your request'}. Please try again or call us on ${phone}.`);
+      }
     } finally {
-      submitBtn.disabled = false;
+      submitBtn.disabled = noPayBtn.disabled = false;
       submitBtn.textContent = submitLabel;
     }
   });

@@ -8,6 +8,14 @@ export const site = {
   address: '', // TODO: add the workshop address. It stays hidden while empty.
 };
 
+// Sale: shows a "Sale" tag and the regular price crossed out (selling price + markup).
+// Only switch on when the regular price is real, meaning customers pay it outside the sale.
+export const sale = { on: false, markup: 0.4 };
+
+// Razorpay: switch on after RAZORPAY_KEY_ID and RAZORPAY_KEY_SECRET are set in Netlify.
+// Only products marked `payOnline: true` can be paid for online.
+export const payments = { online: false };
+
 // The two halves of the site. Same design; only the words and products change.
 export const sections = {
   retail: {

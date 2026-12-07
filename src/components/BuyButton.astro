@@ -1,11 +1,12 @@
 ---
 // Opens the order form. Products without a price ask for a quote instead.
-import { priceText, smallImage } from '../data/site.js';
+import { payments, priceText, smallImage } from '../data/site.js';
 const { product, class: cls = '' } = Astro.props;
 const quote = !product.price;
+const pay = payments.online && product.payOnline;
 ---
 
-<button class:list={['btn', cls]} type="button" data-buy data-quote={quote ? 'true' : undefined} data-name={product.name}
+<button class:list={['btn', cls]} type="button" data-buy data-quote={quote ? 'true' : undefined} data-pay={pay ? 'true' : undefined} data-name={product.name}
   data-slug={product.slug} data-price={priceText(product)} data-image={smallImage(product.images[0])}>
   {quote ? 'Get a quote' : 'Buy now'}
 </button>

@@ -70,6 +70,16 @@ so the URL stays the same.
 
 Every push to `main` now redeploys the site automatically.
 
+## Online payment (Razorpay)
+
+1. In Netlify, add `RAZORPAY_KEY_ID` and `RAZORPAY_KEY_SECRET` as environment variables (use test keys first).
+   Never put them in this repo: it is public.
+2. Set `payments.online` to `true` in `src/data/site.js` and push.
+3. Only products with `payOnline: true` show the Pay button.
+
+In Razorpay, turn on automatic capture. Before making a paid order, check that the payment ID
+is in the Razorpay dashboard: the sheet alone is not proof of payment.
+
 ## Editing content
 
 - **Products:** edit `src/data/products.js`. Each product has a `slug` (used in its URL),

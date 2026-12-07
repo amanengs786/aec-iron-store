@@ -1,6 +1,8 @@
 // Product catalogue. To add a product, copy one entry and change the fields.
 // Images live in /public/images/products/. Prices and specs are placeholders.
 
+import { sale } from './site.js';
+
 const img = (type) => [
   `/images/products/${type}-1.svg`,
   `/images/products/${type}-2.svg`,
@@ -21,6 +23,7 @@ const retail = [
     name: 'Shoe Rack with Cushioned Seat',
     category: 'storage',
     price: 5990,
+    payOnline: true,
     badge: 'Made to order',
     images: photos('seat-shoe-rack', 5),
     imageNote: 'Pictures show the design. Your piece is made to order, so small details can differ.',
@@ -34,6 +37,7 @@ const retail = [
     name: 'Pebble Pattern Iron Bed',
     category: 'beds',
     price: 13980,
+    payOnline: true,
     badge: 'Made to order',
     images: photos('pebble-bed', 5),
     imageNote: 'Pictures show the design. Your piece is made to order, so small details can differ.',
@@ -223,8 +227,12 @@ const industrial = [
   },
 ];
 
+// Adds the crossed-out regular price and "Sale" tag while the sale is on (see `sale` in site.js).
+const saleFields = (p) =>
+  sale.on && p.price ? { mrp: Math.round((p.price * (1 + sale.markup)) / 10) * 10, badge: 'Sale' } : {};
+
 export const products = [
-  ...retail.map((p) => ({ ...p, section: 'retail' })),
+  ...retail.map((p) => ({ ...p, ...saleFields(p), section: 'retail' })),
   ...industrial.map((p) => ({ ...p, section: 'industrial' })),
 ];
 
