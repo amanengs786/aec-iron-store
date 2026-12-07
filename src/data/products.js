@@ -14,7 +14,7 @@ const photos = (name, count) => Array.from({ length: count }, (_, i) => `/images
 const commonSpecs = {
   Material: 'MS (mild steel) square & round pipe',
   Finish: 'Matte black powder coat (other colours on request)',
-  Assembly: 'Bolt-together, done by our team on delivery',
+  Assembly: 'Bolt-together',
 };
 
 const retail = [

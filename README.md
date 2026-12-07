@@ -12,6 +12,7 @@ Each order request is saved to a **Google Sheet** and emailed to you.
 
 ```
 src/data/site.js          Contact details, plus text and categories for Retail and Industrial
+src/data/policies.js      Contact, shipping, refund, terms and privacy pages
 src/data/products.js      The product catalogue (edit to add/change products)
 src/pages/index.astro     Opening page: choose Retail or Industrial
 src/pages/retail.astro, industrial.astro   The two sections (both use components/Shop.astro)

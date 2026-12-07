@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import OrderDialog from '../components/OrderDialog.astro';
+import { policies } from '../data/policies.js';
 import { site, sections } from '../data/site.js';
 
 const {
@@ -57,6 +58,12 @@ const year = new Date().getFullYear();
             <h4>Sections</h4>
             <ul>
               {Object.values(sections).map((s) => <li><a href={s.href}>{s.name}</a></li>)}
+            </ul>
+          </div>
+          <div>
+            <h4>Help</h4>
+            <ul>
+              {Object.entries(policies).map(([slug, p]) => <li><a href={`/${slug}/`}>{p.title}</a></li>)}
             </ul>
           </div>
           <div>

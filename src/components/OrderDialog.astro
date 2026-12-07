@@ -44,6 +44,7 @@ import { site } from '../data/site.js';
         <button class="btn btn-block" type="submit">Submit order request</button>
         <button class="btn btn-outline btn-block" type="submit" data-no-pay hidden>Order without paying now</button>
         <p class="form-note" data-note>No payment now. Our team will call you to confirm size, finish and delivery.</p>
+        <p class="form-note">By ordering you agree to our <a href="/terms/">terms</a> and <a href="/refunds/">refund policy</a>.</p>
       </form>
     </div>
 
@@ -98,7 +99,7 @@ import { site } from '../data/site.js';
     submitBtn.hidden = false;
     noPayBtn.hidden = !payOnline;
     noteEl.textContent = payOnline
-      ? 'Secure payment by Razorpay. Delivery is charged separately and confirmed on call.'
+      ? 'Secure payment by Razorpay. Price includes delivery. Full refund if you cancel within 24 hours.'
       : callNote;
     submitLabel = payOnline ? `Pay ${price}` : quote ? 'Request a quote' : 'Submit order request';
     submitBtn.textContent = submitLabel;

@@ -16,7 +16,7 @@ const cat = section.categories.find((c) => c.slug === product.category);
 const save = savePercent(product);
 const isRetail = product.section === 'retail';
 const priceNote = product.price
-  ? 'Inclusive of taxes. Delivery charges confirmed on call.'
+  ? 'Price includes taxes and delivery anywhere in India.'
   : isRetail
     ? 'We call you to confirm size, finish and price.'
     : 'We call you to discuss size, drawing and site before quoting.';
@@ -65,7 +65,7 @@ const related = [
 
         <div class="trust">
           <span>✓ Fabricated in our own workshop</span>
-          {isRetail && <span>✓ Delivery & installation by our team</span>}
+          {isRetail && <span>✓ Delivered across India in 5 to 7 days</span>}
           <span>✓ {isRetail ? 'Custom sizes and colours on request' : 'Built to your drawing or measurements'}</span>
         </div>
 

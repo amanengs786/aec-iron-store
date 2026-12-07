@@ -5,7 +5,8 @@ export const site = {
   tagline: 'Iron and steel, built to your size',
   phone: '+91 87006 47072',
   email: 'khan61129@gmail.com',
-  address: '', // TODO: add the workshop address. It stays hidden while empty.
+  address: 'Near J K Dharam Kanta, Surajpur, Greater Noida, Gautam Buddha Nagar, Uttar Pradesh 201306',
+  owner: 'Mohd Asif Nawab',
 };
 
 // Sale: shows a "Sale" tag and the regular price crossed out (selling price + markup).

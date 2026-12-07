@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import { policies } from '../data/policies.js';
+
+export function getStaticPaths() {
+  return Object.entries(policies).map(([policy, page]) => ({ params: { policy }, props: { page } }));
+}
+
+const { page } = Astro.props;
+---
+
+<Base title={page.title} description={page.intro}>
+  <div class="wrap policy">
+    <h1>{page.title}</h1>
+    <p class="policy-intro">{page.intro}</p>
+    {page.blocks.map(([heading, text]) => (
+      <section>
+        <h2>{heading}</h2>
+        <p>{text}</p>
+      </section>
+    ))}
+  </div>
+</Base>
