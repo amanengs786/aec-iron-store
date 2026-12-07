@@ -1,10 +1,11 @@
 ---
-import { categories, formatPrice } from '../data/site.js';
+import BuyButton from './BuyButton.astro';
+import { sections, formatPrice, priceText, savePercent } from '../data/site.js';
 
 const { product } = Astro.props;
 const href = `/products/${product.slug}/`;
-const catName = categories.find((c) => c.slug === product.category)?.name ?? '';
-const save = product.mrp > product.price ? Math.round((1 - product.price / product.mrp) * 100) : 0;
+const catName = sections[product.section].categories.find((c) => c.slug === product.category)?.name ?? '';
+const save = savePercent(product);
 ---
 
 <article class="card" data-category={product.category}>
@@ -18,12 +19,9 @@ const save = product.mrp > product.price ? Math.round((1 - product.price / produ
     <span class="card-cat">{catName}</span>
     <a class="card-title" href={href}>{product.name}</a>
     <div class="price">
-      <strong>{formatPrice(product.price)}</strong>
+      <strong>{priceText(product)}</strong>
       {save > 0 && <s>{formatPrice(product.mrp)}</s>}
     </div>
-    <button class="btn" type="button" data-buy data-name={product.name} data-slug={product.slug}
-      data-price={formatPrice(product.price)} data-image={product.images[0]}>
-      Buy now
-    </button>
+    <BuyButton product={product} />
   </div>
 </article>

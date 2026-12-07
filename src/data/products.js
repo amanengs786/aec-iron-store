@@ -12,7 +12,7 @@ const commonSpecs = {
   Assembly: 'Bolt-together, done by our team on delivery',
 };
 
-export const products = [
+const retail = [
   {
     slug: 'classic-iron-double-bed',
     name: 'Classic Iron Double Bed',
@@ -159,6 +159,52 @@ export const products = [
     highlights: ['Holds 6 medium pots', 'Indoor & balcony use', 'Weather-resistant coat'],
     specs: { Size: '30 × 12 × 30 in', 'Weight capacity': '15 kg per tier', ...commonSpecs },
   },
+];
+
+// TODO: placeholder list until the client confirms the real industrial services.
+// No price here means the site shows "Price on quote" and "Get a quote".
+const industrial = [
+  {
+    slug: 'sheds-and-structures',
+    name: 'Sheds and Structures',
+    category: 'structures',
+    images: ['/images/products/shed-1.svg'],
+    description: 'Steel sheds and frames for factories, storage and parking.',
+    highlights: ['Built to your drawing or measurements', 'Size and layout to suit your site'],
+    specs: { Size: 'To your site', Material: 'Steel, chosen for the job', Price: 'Quoted per project' },
+  },
+  {
+    slug: 'platforms-and-mezzanines',
+    name: 'Platforms and Mezzanines',
+    category: 'structures',
+    images: ['/images/products/platform-1.svg'],
+    description: 'Raised steel platforms that add storage or working space.',
+    highlights: ['Built to your drawing or measurements', 'Railings and stairs can be added'],
+    specs: { Size: 'To your site', Material: 'Steel, chosen for the job', Price: 'Quoted per project' },
+  },
+  {
+    slug: 'staircases-and-railings',
+    name: 'Staircases and Railings',
+    category: 'access',
+    images: ['/images/products/stair-1.svg'],
+    description: 'Straight or turning steel staircases, with matching railings.',
+    highlights: ['Built to your floor height', 'For indoor or outdoor use'],
+    specs: { Size: 'To your floor height', Material: 'Steel, chosen for the job', Price: 'Quoted per project' },
+  },
+  {
+    slug: 'gates-and-grills',
+    name: 'Gates and Grills',
+    category: 'gates',
+    images: ['/images/products/gate-1.svg'],
+    description: 'Main gates, window grills and safety grills in steel.',
+    highlights: ['Made to your opening size', 'Choice of patterns'],
+    specs: { Size: 'To your opening', Material: 'Steel, chosen for the job', Price: 'Quoted per project' },
+  },
+];
+
+export const products = [
+  ...retail.map((p) => ({ ...p, section: 'retail' })),
+  ...industrial.map((p) => ({ ...p, section: 'industrial' })),
 ];
 
 export const getProduct = (slug) => products.find((p) => p.slug === slug);

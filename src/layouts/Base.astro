@@ -1,9 +1,14 @@
 ---
 import '../styles/global.css';
 import OrderDialog from '../components/OrderDialog.astro';
-import { site, categories } from '../data/site.js';
+import { site, sections } from '../data/site.js';
 
-const { title, description = `${site.name} – handcrafted iron beds, shoe racks, shelves and tables. Made to order.` } = Astro.props;
+const {
+  section,
+  title,
+  description = `${site.name}: iron furniture for homes and steel fabrication for industry. Made to your size.`,
+} = Astro.props;
+const tel = `tel:${site.phone.replace(/\s/g, '')}`;
 const fullTitle = title ? `${title} | ${site.short}` : `${site.name} | ${site.tagline}`;
 const year = new Date().getFullYear();
 ---
@@ -18,22 +23,22 @@ const year = new Date().getFullYear();
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Saira:wdth,wght@112,600&family=Mukta:wght@400;500;600;700&display=swap" rel="stylesheet" />
   </head>
   <body>
-    <div class="announce">Made-to-order iron furniture · Custom sizes available · Call {site.phone}</div>
-    <header class="site-header">
+    <header class:list={['site-header', !section && 'is-home']}>
       <div class="wrap">
-        <a class="brand" href="/">
-          <span class="brand-mark">{site.short}</span>
-          <span class="brand-name">{site.name}<small>{site.tagline}</small></span>
+        <a class="brand" href="/"><img src="/images/logo.svg" alt={site.short} width="517" height="40" /></a>
+        {section && (
+          <nav class="switch" aria-label="Choose a section">
+            {Object.entries(sections).map(([key, s]) => (
+              <a href={s.href} aria-current={key === section ? 'true' : undefined}>{s.name}</a>
+            ))}
+          </nav>
+        )}
+        <a class="header-phone" href={tel} aria-label={`Call ${site.phone}`}>
+          <span class="phone-full">{site.phone}</span><span class="phone-short">Call</span>
         </a>
-        <nav class="nav" aria-label="Main">
-          <a href="/#shop">Shop</a>
-          <a href="/#categories">Categories</a>
-          <a href="/#why-us">Why us</a>
-          <a href="#contact">Contact</a>
-        </nav>
       </div>
     </header>
 
@@ -45,26 +50,23 @@ const year = new Date().getFullYear();
       <div class="wrap">
         <div class="footer-grid">
           <div>
-            <div class="brand" style="margin-bottom:12px">
-              <span class="brand-mark">{site.short}</span>
-              <span class="brand-name">{site.name}</span>
-            </div>
-            <p>Iron furniture fabricated in our own workshop: beds, racks, shelves and tables built from heavy-gauge steel and finished in durable powder coat.</p>
+            <img class="footer-logo" src="/images/logo-light.svg" alt={site.short} width="517" height="40" loading="lazy" />
+            <p>Iron furniture and steel fabrication from our own workshop.</p>
           </div>
           <div>
-            <h4>Shop</h4>
+            <h4>Sections</h4>
             <ul>
-              {categories.map((c) => <li><a href={`/?category=${c.slug}#shop`}>{c.name}</a></li>)}
+              {Object.values(sections).map((s) => <li><a href={s.href}>{s.name}</a></li>)}
             </ul>
           </div>
           <div>
             <h4>Contact</h4>
-            <p><a href={`tel:${site.phone.replace(/\s/g, '')}`}>{site.phone}</a></p>
+            <p><a href={tel}>{site.phone}</a></p>
             <p><a href={`mailto:${site.email}`}>{site.email}</a></p>
-            <p>{site.address}</p>
+            {site.address && <p>{site.address}</p>}
           </div>
         </div>
-        <div class="copyright">© {year} {site.name} ({site.short}). All rights reserved.</div>
+        <div class="copyright">© {year} {site.name}. All rights reserved.</div>
       </div>
     </footer>
 

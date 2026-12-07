@@ -2,25 +2,28 @@
 import Base from '../../layouts/Base.astro';
 import ProductCard from '../../components/ProductCard.astro';
 import { products } from '../../data/products.js';
-import { categories, formatPrice } from '../../data/site.js';
+import BuyButton from '../../components/BuyButton.astro';
+import { sections, formatPrice, priceText, savePercent } from '../../data/site.js';
 
 export function getStaticPaths() {
   return products.map((product) => ({ params: { slug: product.slug }, props: { product } }));
 }
 
 const { product } = Astro.props;
-const cat = categories.find((c) => c.slug === product.category);
-const save = product.mrp > product.price ? Math.round((1 - product.price / product.mrp) * 100) : 0;
+const section = sections[product.section];
+const sameSection = products.filter((p) => p.section === product.section && p.slug !== product.slug);
+const cat = section.categories.find((c) => c.slug === product.category);
+const save = savePercent(product);
 const related = [
-  ...products.filter((p) => p.category === product.category && p.slug !== product.slug),
-  ...products.filter((p) => p.category !== product.category),
+  ...sameSection.filter((p) => p.category === product.category),
+  ...sameSection.filter((p) => p.category !== product.category),
 ].slice(0, 4);
 ---
 
-<Base title={product.name} description={product.description}>
+<Base section={product.section} title={product.name} description={product.description}>
   <div class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb">
-      <a href="/">Home</a> / <a href={`/?category=${product.category}#shop`}>{cat?.name}</a> / {product.name}
+      <a href={section.href}>{section.name}</a> / <a href={`${section.href}?category=${product.category}#shop`}>{cat?.name}</a> / {product.name}
     </nav>
 
     <div class="pdp">
@@ -44,22 +47,19 @@ const related = [
         <p class="eyebrow">{cat?.name}</p>
         <h1 style="font-size:clamp(1.9rem,4vw,2.6rem)">{product.name}</h1>
         <div class="price">
-          <strong>{formatPrice(product.price)}</strong>
+          <strong>{priceText(product)}</strong>
           {save > 0 && <s>{formatPrice(product.mrp)}</s>}
           {save > 0 && <span class="off">{save}% off</span>}
         </div>
-        <p class="tax-note">Inclusive of taxes. Delivery charges confirmed on call.</p>
+        <p class="tax-note">{product.price ? 'Inclusive of taxes. Delivery charges confirmed on call.' : 'We call you to discuss size, drawing and site before quoting.'}</p>
         <p>{product.description}</p>
 
-        <button class="btn btn-block" type="button" data-buy data-name={product.name} data-slug={product.slug}
-          data-price={formatPrice(product.price)} data-image={product.images[0]}>
-          Buy now
-        </button>
+        <BuyButton product={product} class="btn-block" />
 
         <div class="trust">
           <span>✓ Fabricated in our own workshop</span>
-          <span>✓ Delivery & installation by our team</span>
-          <span>✓ Custom sizes and colours on request</span>
+          {product.price && <span>✓ Delivery & installation by our team</span>}
+          <span>✓ {product.price ? 'Custom sizes and colours on request' : 'Built to your drawing or measurements'}</span>
         </div>
 
         <h3>Highlights</h3>

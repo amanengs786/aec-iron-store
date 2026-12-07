@@ -1,4 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="12" fill="#1f1d1b"/>
-  <text x="32" y="41" text-anchor="middle" font-family="Georgia, serif" font-size="22" font-weight="700" fill="#e9dccb">AEC</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#164a3c"/><path fill="#fff" fill-rule="evenodd" d="M12 13H52V51H42V42H22V51H12Z M22 23V33H42V23Z"/></svg>

@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
-<rect width="800" height="800" fill="#e2dbd1"/>
-<g transform="translate(800 0) scale(-1 1)" fill="none" stroke="#2a2724" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
-    <rect x="160" y="320" width="480" height="34" rx="6" fill="#fbf8f4"/>
+<rect width="800" height="800" fill="#d0dad4"/>
+<g transform="translate(800 0) scale(-1 1)" fill="none" stroke="#161e1b" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="160" y="320" width="480" height="34" rx="6" fill="#f3f6f4"/>
     <line x1="200" y1="354" x2="200" y2="600"/><line x1="600" y1="354" x2="600" y2="600"/>
     <line x1="240" y1="354" x2="240" y2="560"/><line x1="560" y1="354" x2="560" y2="560"/>
     <line x1="200" y1="500" x2="600" y2="500"/></g>
-<text x="400" y="720" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="22" letter-spacing="2" fill="#8a8178">ALTERNATE VIEW</text>
+<text x="400" y="720" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="22" letter-spacing="2" fill="#505754">ALTERNATE VIEW</text>
 </svg>

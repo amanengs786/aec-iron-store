@@ -1,0 +1,86 @@
+---
+// One shop layout for both sections (see `sections` in src/data/site.js).
+import Base from '../layouts/Base.astro';
+import Drawing from './Drawing.astro';
+import ProductCard from './ProductCard.astro';
+import { products } from '../data/products.js';
+import { sections } from '../data/site.js';
+
+const { section } = Astro.props;
+const s = sections[section];
+const items = products.filter((p) => p.section === section);
+---
+
+<Base section={section} title={s.title} description={s.lead}>
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <h1>{s.title}</h1>
+        <p class="lead">{s.lead}</p>
+        <a class="btn btn-light" href="#shop">{s.choiceCta}</a>
+      </div>
+      <Drawing name={s.drawing} />
+    </div>
+  </section>
+
+  <section class="section" id="shop">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>{s.listTitle}</h2>
+        <div class="chips" role="group" aria-label="Filter by category">
+          <button class="chip" type="button" data-filter="all" aria-pressed="true">All</button>
+          {s.categories.map((c) => (
+            <button class="chip" type="button" data-filter={c.slug} aria-pressed="false">{c.name}</button>
+          ))}
+        </div>
+      </div>
+      <div class="product-grid">
+        {items.map((p) => <ProductCard product={p} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="why-us" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head"><h2>{s.whyTitle}</h2></div>
+      <div class="values">
+        {s.values.map(([title, text]) => (
+          <div class="value"><h3>{title}</h3><p>{text}</p></div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="band">
+      <div>
+        <h2>{s.bandTitle}</h2>
+        <p>{s.bandText}</p>
+      </div>
+      <button class="btn" type="button" data-buy data-quote="true" data-name={s.quoteName} data-slug="custom"
+        data-price="Price on quote" data-image={s.quoteImage}>Get a quote</button>
+    </div>
+  </section>
+</Base>
+
+<script>
+  // Category filter for the product grid. Also reads ?category= from the URL.
+  const chips = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
+  const cards = document.querySelectorAll<HTMLElement>('.product-grid .card');
+
+  function applyFilter(cat: string) {
+    if (![...chips].some((c) => c.dataset.filter === cat)) cat = 'all';
+    chips.forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.filter === cat)));
+    cards.forEach((card) => { card.hidden = cat !== 'all' && card.dataset.category !== cat; });
+  }
+
+  chips.forEach((chip) => chip.addEventListener('click', () => {
+    const cat = chip.dataset.filter!;
+    applyFilter(cat);
+    const url = new URL(location.href);
+    if (cat === 'all') url.searchParams.delete('category'); else url.searchParams.set('category', cat);
+    history.replaceState(null, '', url);
+  }));
+
+  applyFilter(new URLSearchParams(location.search).get('category') ?? 'all');
+</script>

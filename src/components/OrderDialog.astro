@@ -9,7 +9,7 @@ import { site } from '../data/site.js';
     <button class="order-close" type="button" data-close aria-label="Close">&times;</button>
 
     <div data-step="form">
-      <h2 id="order-title" style="font-size:1.6rem;margin:0">Place your order</h2>
+      <h2 id="order-title">Place your order</h2>
       <div class="order-product">
         <img data-order-img src="" alt="" />
         <div>
@@ -48,7 +48,7 @@ import { site } from '../data/site.js';
 
     <div data-step="done" class="order-success" hidden>
       <div class="tick">✓</div>
-      <h2 style="font-size:1.6rem">Thank you!</h2>
+      <h2>Thank you!</h2>
       <p>We've received your request for <strong data-done-name></strong>. Our team will contact you within 24 hours.</p>
       <button class="btn btn-outline" type="button" data-close>Continue browsing</button>
     </div>
@@ -70,6 +70,8 @@ import { site } from '../data/site.js';
     done: dialog.querySelector('[data-step="done"]') as HTMLElement,
   };
 
+  let submitLabel = 'Submit order request';
+
   function showStep(name: 'form' | 'done') {
     steps.form.hidden = name !== 'form';
     steps.done.hidden = name !== 'done';
@@ -84,7 +86,10 @@ import { site } from '../data/site.js';
   document.addEventListener('click', (e) => {
     const trigger = (e.target as HTMLElement).closest<HTMLElement>('[data-buy]');
     if (!trigger) return;
-    const { name = '', slug = '', price = '', image = '' } = trigger.dataset;
+    const { name = '', slug = '', price = '', image = '', quote } = trigger.dataset;
+    submitLabel = quote ? 'Request a quote' : 'Submit order request';
+    submitBtn.textContent = submitLabel;
+    document.getElementById('order-title')!.textContent = quote ? 'Get a quote' : 'Place your order';
     form.reset();
     showError('');
     showStep('form');
@@ -146,7 +151,7 @@ import { site } from '../data/site.js';
       showError(`Sorry, we couldn't send your request. Please try again or call us on ${(window as any).__AEC_PHONE__}.`);
     } finally {
       submitBtn.disabled = false;
-      submitBtn.textContent = 'Submit order request';
+      submitBtn.textContent = submitLabel;
     }
   });
 </script>

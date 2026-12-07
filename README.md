@@ -11,9 +11,10 @@ Each order request is saved to a **Google Sheet** and emailed to you.
 ## Project layout
 
 ```
-src/data/site.js          Business name, phone, email, address, categories
+src/data/site.js          Contact details, plus text and categories for Retail and Industrial
 src/data/products.js      The product catalogue (edit to add/change products)
-src/pages/index.astro     Home page: hero, categories, product grid, why us
+src/pages/index.astro     Opening page: choose Retail or Industrial
+src/pages/retail.astro, industrial.astro   The two sections (both use components/Shop.astro)
 src/pages/products/[slug].astro   Product detail page (one per product)
 src/components/           ProductCard, OrderDialog (the Buy form)
 src/styles/global.css     All styling (colours at the top)
@@ -73,6 +74,7 @@ Every push to `main` now redeploys the site automatically.
 
 - **Products:** edit `src/data/products.js`. Each product has a `slug` (used in its URL),
   name, category, price, MRP, optional badge, images, description, highlights and specs.
+- **Quote-only items:** leave out `price` and the site shows "Price on quote" and "Get a quote".
 - **Images:** put real photos (square, ~1200×1200 JPG/WebP) in `public/images/products/`
   and reference them in the product's `images` list. The current SVGs are placeholders.
 - **Business details:** phone, email and address in `src/data/site.js`.

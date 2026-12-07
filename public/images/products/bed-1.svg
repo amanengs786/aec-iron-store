@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
-<rect width="800" height="800" fill="#efe9e1"/>
-<g  fill="none" stroke="#2a2724" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+<rect width="800" height="800" fill="#e3ebe6"/>
+<g  fill="none" stroke="#161e1b" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
     <rect x="180" y="230" width="440" height="270" rx="8"/>
     <line x1="224" y1="230" x2="224" y2="500"/><line x1="268" y1="230" x2="268" y2="500"/><line x1="312" y1="230" x2="312" y2="500"/><line x1="356" y1="230" x2="356" y2="500"/><line x1="400" y1="230" x2="400" y2="500"/><line x1="444" y1="230" x2="444" y2="500"/><line x1="488" y1="230" x2="488" y2="500"/><line x1="532" y1="230" x2="532" y2="500"/><line x1="576" y1="230" x2="576" y2="500"/>
-    <rect x="150" y="460" width="500" height="80" rx="18" fill="#fbf8f4"/>
+    <rect x="150" y="460" width="500" height="80" rx="18" fill="#f3f6f4"/>
     <line x1="150" y1="560" x2="650" y2="560"/>
     <line x1="170" y1="560" x2="170" y2="610"/><line x1="630" y1="560" x2="630" y2="610"/></g>
-<text x="400" y="720" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="22" letter-spacing="2" fill="#8a8178">PRODUCT PHOTO COMING SOON</text>
+<text x="400" y="720" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="22" letter-spacing="2" fill="#505754">PRODUCT PHOTO COMING SOON</text>
 </svg>

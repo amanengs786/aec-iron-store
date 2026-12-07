@@ -1,0 +1,12 @@
+---
+// Line drawings used until real photos are ready.
+const paths = {
+  bed: 'M30 60V170M290 100V170M30 72H110M110 60V125M30 60H110M57 72V125M84 72V125M30 125H290M290 100H262V125M30 142H290',
+  shed: 'M30 170V80L160 35L290 80V170M30 80H290M95 80V57M160 80V35M225 80V57M95 170V105H225V170',
+};
+const { name } = Astro.props;
+---
+
+<svg class="drawing" viewBox="0 -10 320 190" aria-hidden="true">
+  <path d={paths[name]} fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="square" />
+</svg>

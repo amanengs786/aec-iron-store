@@ -1,0 +1,11 @@
+---
+// Opens the order form. Products without a price ask for a quote instead.
+import { priceText } from '../data/site.js';
+const { product, class: cls = '' } = Astro.props;
+const quote = !product.price;
+---
+
+<button class:list={['btn', cls]} type="button" data-buy data-quote={quote ? 'true' : undefined} data-name={product.name}
+  data-slug={product.slug} data-price={priceText(product)} data-image={product.images[0]}>
+  {quote ? 'Get a quote' : 'Buy now'}
+</button>

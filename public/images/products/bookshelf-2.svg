@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
-<rect width="800" height="800" fill="#e2dbd1"/>
-<g transform="translate(800 0) scale(-1 1)" fill="none" stroke="#2a2724" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+<rect width="800" height="800" fill="#d0dad4"/>
+<g transform="translate(800 0) scale(-1 1)" fill="none" stroke="#161e1b" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
     <rect x="250" y="140" width="300" height="490"/>
     <line x1="250" y1="238" x2="550" y2="238"/><line x1="250" y1="336" x2="550" y2="336"/>
     <line x1="250" y1="434" x2="550" y2="434"/><line x1="250" y1="532" x2="550" y2="532"/>
-    <rect x="280" y="180" width="20" height="58" fill="#fbf8f4"/><rect x="306" y="190" width="20" height="48" fill="#fbf8f4"/>
-    <rect x="440" y="374" width="22" height="60" fill="#fbf8f4"/><rect x="468" y="384" width="22" height="50" fill="#fbf8f4"/>
-    <circle cx="340" cy="505" r="22" fill="#fbf8f4"/></g>
-<text x="400" y="720" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="22" letter-spacing="2" fill="#8a8178">ALTERNATE VIEW</text>
+    <rect x="280" y="180" width="20" height="58" fill="#f3f6f4"/><rect x="306" y="190" width="20" height="48" fill="#f3f6f4"/>
+    <rect x="440" y="374" width="22" height="60" fill="#f3f6f4"/><rect x="468" y="384" width="22" height="50" fill="#f3f6f4"/>
+    <circle cx="340" cy="505" r="22" fill="#f3f6f4"/></g>
+<text x="400" y="720" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="22" letter-spacing="2" fill="#505754">ALTERNATE VIEW</text>
 </svg>
