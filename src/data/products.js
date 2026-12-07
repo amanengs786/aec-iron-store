@@ -30,6 +30,23 @@ const retail = [
     specs: { Size: 'Made to your space', Frame: 'Iron rods, black finish', Top: 'Black marble look', Cushions: 'White (other colours on request)' },
   },
   {
+    slug: 'pebble-pattern-iron-bed',
+    name: 'Pebble Pattern Iron Bed',
+    category: 'beds',
+    price: 13980,
+    badge: 'Made to order',
+    images: photos('pebble-bed', 5),
+    imageNote: 'Pictures show the design. Your piece is made to order, so small details can differ.',
+    description:
+      'An iron bed with a cut-out pebble pattern in the headboard and footboard, set in a strong square frame.',
+    highlights: ['Pebble pattern at both ends', 'Solid side rails and square legs', 'Plain black finish that suits any bedroom'],
+    specs: {
+      Size: 'Confirmed with you on call',
+      Frame: 'Iron, black finish',
+      Included: 'Bed frame only (mattress and bedding not included)',
+    },
+  },
+  {
     slug: 'classic-iron-double-bed',
     name: 'Classic Iron Double Bed',
     category: 'beds',
